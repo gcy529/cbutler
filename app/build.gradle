@@ -1,0 +1,82 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.mc.carboxmanager'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.mc.carboxmanager"
+        minSdk 15
+        targetSdk 30
+        versionCode 5
+        versionName "0.2.3"
+        multiDexEnabled true
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Shared debug key so local and GitCode builds can upgrade each other.
+    // This is a debug key only; release signing comes from env vars and must
+    // never use this keystore.
+    signingConfigs {
+        debug {
+            storeFile file('carbox-debug.keystore')
+            storeType 'JKS'
+            storePassword 'carboxdebug2026'
+            keyAlias 'carboxdebug'
+            keyPassword 'carboxdebug2026'
+        }
+        if (System.getenv('CARBOX_KEYSTORE')) {
+            release {
+                storeFile file(System.getenv('CARBOX_KEYSTORE'))
+                storePassword System.getenv('CARBOX_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('CARBOX_KEY_ALIAS')
+                keyPassword System.getenv('CARBOX_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            if (System.getenv('CARBOX_KEYSTORE')) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+
+    lint {
+        // This is a sideload/head-unit build, intentionally kept on targetSdk 30
+        // for old storage behaviour. Play Store target-level warnings are not
+        // relevant to this distribution.
+        disable 'ExpiredTargetSdkVersion'
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'org.nanohttpd:nanohttpd:2.3.1'
+    implementation 'com.google.zxing:core:3.3.3'
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.11.1'
+}
