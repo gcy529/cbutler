@@ -1,0 +1,42 @@
+{
+  "app/carbox-debug.keystore": {
+    "asset": "ci/binary-assets/app/carbox-debug.keystore.b64",
+    "size": 2260,
+    "sha256": "257b816a297d285851159c897404de667f19fe4d3cf5c3978bddeffed392057b"
+  },
+  "app/src/main/res/drawable-nodpi/qr_wechat_account.png": {
+    "asset": "ci/binary-assets/app/src/main/res/drawable-nodpi/qr_wechat_account.png.b64",
+    "size": 57929,
+    "sha256": "f832132da074b612527b6e3859b50ca28e42bc0eb88335dae782b99853bc23e3"
+  },
+  "app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "asset": "ci/binary-assets/app/src/main/res/mipmap-hdpi/ic_launcher.png.b64",
+    "size": 315,
+    "sha256": "833e53f2dd06e2c28517b99e482d370a22a248de30a301becf92c2a677033244"
+  },
+  "app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "asset": "ci/binary-assets/app/src/main/res/mipmap-mdpi/ic_launcher.png.b64",
+    "size": 224,
+    "sha256": "e24f0daf800e4fa2b2dfa45e20380a5e62cdeeb78315b80cc0ea1c15f97ff64b"
+  },
+  "app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "asset": "ci/binary-assets/app/src/main/res/mipmap-xhdpi/ic_launcher.png.b64",
+    "size": 388,
+    "sha256": "6b51ebb42dab58af4b5d9fab5869fd3b4db76c1e1b9fc52d5d7329d9a1b475a2"
+  },
+  "app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "asset": "ci/binary-assets/app/src/main/res/mipmap-xxhdpi/ic_launcher.png.b64",
+    "size": 586,
+    "sha256": "626b626594b24f83aff3b6b9f76a4a86359d5d30ca9152dfd592e6119c36c7ba"
+  },
+  "app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "asset": "ci/binary-assets/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png.b64",
+    "size": 733,
+    "sha256": "44d6acec8b5acc06b6981c357d1c59d76d1794e2de0ba1f8233338ac1f22f49a"
+  },
+  "docs/tutorial_qr.png": {
+    "asset": "ci/binary-assets/docs/tutorial_qr.png.b64",
+    "size": 9387,
+    "sha256": "d0ac41a18f7b281fb874d4a83f837fcefeeba36baa46e537bc0c556904ce61e9"
+  }
+}
