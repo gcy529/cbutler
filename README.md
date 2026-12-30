@@ -1,5 +1,10 @@
 # C管家（CarBox Manager）
 
+**项目官网**：https://gcy5.cn.mt
+
+**C桌面 × C管家，本来就互通搭配**：C桌面管车机桌面干净好用，C管家管清理后台、清存储垃圾、扫码传 APK，一套配合用更顺。
+- C桌面：https://github.com/gcy529/CDesk
+
 一个干净、可审计的车机工具箱，面向 Android 4.0.3+（API 15+）车机/电视盒子。功能参考了 `tv.fun.master`（电视管家）的交互与功能清单，但**没有复制它的代码、资源、native 库、广告/统计 SDK 或守护进程**；本工程是独立实现。
 
 ## 功能
@@ -40,7 +45,10 @@
 | `PACKAGE_USAGE_STATS` | 可选的“数据大小”；需在系统设置里授予用量访问 |
 | `CAMERA`（可选） | 扫描教程二维码；没有相机时用手动教程码 |
 
-## 构建
+## 获取安装包与构建
+
+- **项目官网**：https://gcy5.cn.mt
+- **GitHub Releases**：若 Releases 页暂未上传安装包，可直接到上面的项目官网获取。
 
 产物路径：`out/app-debug.apk`（或 `app/build/outputs/apk/debug/app-debug.apk`）。
 
@@ -48,21 +56,13 @@
 
 推送到 GitHub 后，`.github/workflows/android.yml` 会自动运行，产物在 Actions 的 `carboxmanager-debug` artifact。
 
-### GitCode 私库（推荐给你用）
-
-1. 把整个 `cbutler` 目录推到你的 GitCode 私库（main/master）。
-2. 打开仓库的 **流水线 / Actions**：
-   - 如果当前 GitCode 支持 `.gitcode/workflows/*.yml`，直接运行 `Android CI`；
-   - 如果不识别该 YAML，新建一个流水线，执行命令：`bash ci/build_android.sh`。
-3. 构建完成后取 `out/app-debug.apk`。
-
-`ci/build_android.sh` 会在需要时自动下载 JDK 17、Android SDK 34、Gradle 8.5，然后 `assembleDebug`；不依赖本地的 Android Studio。私库的编译由你在 GitCode 上运行，不需要把账号/密码给我。
+`ci/build_android.sh` 会在需要时自动下载 JDK 17、Android SDK 34、Gradle 8.5，然后 `assembleDebug`；不依赖本地的 Android Studio。
 
 ### 签名
 
-`app/carbox-debug.keystore` 是工程内置的**共享 debug 签名**，本地和 GitCode 构建都用它，所以两边出的 APK 可以互相覆盖升级。它只用于调试，不能当 release 签名。
+`app/carbox-debug.keystore` 是工程内置的**共享 debug 签名**，本地和云端构建都用它，所以两边出的 APK 可以互相覆盖升级。它只用于调试，不能当 release 签名。
 
-- 旧 0.1 版本的本地/GitCode APK 用的是各自随机 debug key，和 0.2.0 签名不同；**第一次装 0.2.0 前要先卸载旧版一次**。
+- 旧 0.1 版本的本地 APK 用的是各自随机 debug key，和 0.2.0 签名不同；**第一次装 0.2.0 前要先卸载旧版一次**。
 - release 签名通过环境变量提供：`CARBOX_KEYSTORE`、`CARBOX_KEYSTORE_PASSWORD`、`CARBOX_KEY_ALIAS`、`CARBOX_KEY_PASSWORD`；未设置时 release 不签名。
 
 ### 本地
@@ -92,7 +92,6 @@ app/                        Android 工程
   src/main/res/             布局与资源
 ci/build_android.sh         通用 Linux CI 构建脚本
 .github/workflows/          GitHub Actions
-.gitcode/workflows/         GitCode Actions（若不支持则用脚本）
 ```
 
 ## 已知限制
@@ -106,7 +105,7 @@ ci/build_android.sh         通用 Linux CI 构建脚本
 
 ---
 
-## 同作者开源项目 / 相关工具
+## 同作者开源项目
 
-- **[C桌面（CDesk）](https://github.com/gcy529/CDesk)**：给老车机、电视盒子用的干净桌面（无广告、无推荐流），两页桌面 + 4K 壁纸 + 实时网速 + 局域网传文件。管家负责清干净，C桌面负责看着清爽。
-- **[C-Cube（AI 技能与离线记忆工具箱）](https://github.com/gcy529/c-cube)**：给 Claude Code 等 AI 编程助手用的本地离线记忆 + 错题本工具箱，免费开源，纯本地运行。
+- **C桌面（CDesk）**：轻量车机桌面，替换默认桌面、4K 壁纸、实时网速、局域网传文件：https://github.com/gcy529/CDesk
+- **C-Cube（记忆系统）**：离线记忆与自检工具集：https://github.com/gcy529/c-cube
